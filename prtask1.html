@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Responsive Landing Page | Modern UI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <style>
+    /* ==========================================================================
+       1. RESET & BASE STYLES
+       ========================================================================== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: #0f172a; /* Deep Slate Blue */
+      color: #94a3b8; /* Soft slate gray for readability */
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3 {
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    /* ==========================================================================
+       2. HEADER & NAVIGATION (Glassmorphism + Transitions)
+       ========================================================================== */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      padding: 24px 8%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 1000;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* Triggered via JavaScript on scroll */
+    header.scrolled {
+      padding: 14px 8%;
+      background: rgba(15, 23, 42, 0.75); 
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 4px 30px rgba(0, 0, 0, 0.2);
+    }
+
+    .logo {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: #fff;
+      text-decoration: none;
+      letter-spacing: -0.5px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      position: relative;
+      color: #94a3b8;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: color 0.3s ease;
+    }
+
+    .nav-links a:hover {
+      color: #ffffff;
+    }
+
+    /* Smart Sliding Link Underline */
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      width: 100%;
+      transform: scaleX(0);
+      height: 2px;
+      bottom: -6px;
+      left: 0;
+      background: linear-gradient(90deg, #6366f1, #3b82f6);
+      transform-origin: bottom right;
+      transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .nav-links a:hover::after {
+      transform: scaleX(1);
+      transform-origin: bottom left;
+    }
+
+    /* ==========================================================================
+       3. HERO SECTION (Dynamic Depth Gradients)
+       ========================================================================== */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      padding: 0 8%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      /* Soft ambient lighting layers */
+      background: 
+        radial-gradient(circle at 80% 20%, rgba(99, 102, 241, 0.15), transparent 50%),
+        radial-gradient(circle at 20% 80%, rgba(56, 189, 248, 0.15), transparent 50%),
+        #0f172a;
+    }
+
+    .badge {
+      background: rgba(99, 102, 241, 0.1);
+      border: 1px solid rgba(99, 102, 241, 0.3);
+      color: #818cf8;
+      padding: 6px 16px;
+      border-radius: 100px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 24px;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      animation: fadeInUp 0.6s ease forwards;
+    }
+
+    .hero h1 {
+      font-size: 4rem;
+      line-height: 1.15;
+      font-weight: 800;
+      max-width: 900px;
+      background: linear-gradient(to right, #ffffff, #cbd5e1);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      /* FIX: Drop-shadow mask filters clear visibility across ambient backgrounds */
+      filter: drop-shadow(0px 4px 16px rgba(0, 0, 0, 0.6));
+      margin-bottom: 24px;
+      letter-spacing: -1px;
+      animation: fadeInUp 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    }
+
+    .hero p {
+      font-size: 1.15rem;
+      max-width: 650px;
+      line-height: 1.6;
+      margin-bottom: 40px;
+      animation: fadeInUp 1s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    }
+
+    .cta-group {
+      display: flex;
+      gap: 16px;
+      animation: fadeInUp 1.2s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    }
+
+    /* Premium Interaction Buttons */
+    .btn {
+      padding: 14px 32px;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #6366f1, #3b82f6);
+      color: #ffffff;
+      box-shadow: 0 4px 20px rgba(99, 102, 241, 0.35);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 30px rgba(99, 102, 241, 0.5);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.03);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.2);
+      transform: translateY(-3px);
+    }
+
+    /* ==========================================================================
+       4. FEATURES SECTION (Cards Reveal + Isometric Hover)
+       ========================================================================== */
+    .section {
+      padding: 120px 8%;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 64px;
+    }
+
+    .section-header h2 {
+      font-size: 2.5rem;
+      margin-bottom: 16px;
+      letter-spacing: -0.5px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 32px;
+    }
+
+    .card {
+      background: #1e293b;
+      border: 1px solid rgba(255, 255, 255, 0.04);
+      border-radius: 20px;
+      padding: 40px;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      /* Base setting for Scroll Reveal Engine */
+      opacity: 0;
+      transform: translateY(40px);
+    }
+
+    .card:hover {
+      transform: translateY(-10px);
+      border-color: rgba(99, 102, 241, 0.3);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+      background: #243146;
+    }
+
+    .card h3 {
+      font-size: 1.35rem;
+      margin-bottom: 12px;
+    }
+
+    .card p {
+      line-height: 1.6;
+      font-size: 0.95rem;
+    }
+
+    /* ==========================================================================
+       5. STATISTICS SECTION (Data Matrix)
+       ========================================================================== */
+    .stats-bg {
+      background: linear-gradient(180deg, #0f172a 0%, #090d16 100%);
+      border-top: 1px solid rgba(255, 255, 255, 0.03);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 40px;
+      text-align: center;
+    }
+
+    .stat-item {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: all 0.5s ease;
+    }
+
+    .stat-number {
+      font-size: 3.5rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #38bdf8, #6366f1);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 8px;
+    }
+
+    .stat-label {
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-weight: 600;
+    }
+
+    /* ==========================================================================
+       6. CONTACT & FOOTER
+       ========================================================================== */
+    .contact-card {
+      max-width: 700px;
+      margin: 0 auto;
+      background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      border-radius: 24px;
+      padding: 48px;
+      text-align: center;
+      opacity: 0;
+      transform: scale(0.95);
+      transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .contact-info {
+      margin-top: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .contact-info p {
+      font-size: 1rem;
+    }
+
+    .contact-info strong {
+      color: #fff;
+    }
+
+    footer {
+      text-align: center;
+      padding: 40px 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.03);
+      font-size: 0.85rem;
+    }
+
+    /* ==========================================================================
+       7. GLOBAL ANIMATION UTILITIES (Classes added via JS)
+       ========================================================================== */
+    .reveal-active {
+      opacity: 1 !important;
+      transform: translateY(0) scale(1) !important;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(24px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 768px) {
+      .hero h1 { font-size: 2.75rem; }
+      header { padding: 20px 4%; }
+      header.scrolled { padding: 12px 4%; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <header id="main-header">
+    <a href="#" class="logo">Responsive Landing Pages</a>
+    <ul class="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#features">Features</a></li>
+      <li><a href="#statistics">Statistics</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </header>
+
+  <section class="hero" id="home">
+    <div class="badge">Framework Activated</div>
+    <h1>Build Modern & Interactive Web Experiences</h1>
+    <p>Create a stunning responsive landing page layout equipped with beautiful glassmorphism navigation dynamics, smooth scroll micro-interactions, and real-time element tracking.</p>
+    <div class="cta-group">
+      <a href="#features" class="btn btn-primary">Explore Features</a>
+      <a href="#contact" class="btn btn-secondary">Contact Us</a>
+    </div>
+  </section>
+
+  <section class="section" id="features">
+    <div class="section-header">
+      <h2>Engineered Features</h2>
+      <p>Meticulously structured to perform fluidly across viewport configurations.</p>
+    </div>
+    
+    <div class="grid-3">
+      <div class="card scroll-reveal">
+        <h3>Responsive Layouts</h3>
+        <p>Perfectly balanced layouts crafted to automatically re-align flawlessly across phones, tablets, and massive desktops.</p>
+      </div>
+      <div class="card scroll-reveal">
+        <h3>Interactive Navbar</h3>
+        <p>Advanced navigation states altering background opacity, structural blurs, and interactive depths seamlessly as users read.</p>
+      </div>
+      <div class="card scroll-reveal">
+        <h3>Modern Premium UI</h3>
+        <p>Clean, crisp, high-end presentation systems ensuring elite experiences designed for conversion optimized products.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section stats-bg" id="statistics">
+    <div class="stats-grid">
+      <div class="stat-item scroll-reveal">
+        <div class="stat-number">50+</div>
+        <div class="stat-label">Deployments</div>
+      </div>
+      <div class="stat-item scroll-reveal">
+        <div class="stat-number">10K+</div>
+        <div class="stat-label">Active Users</div>
+      </div>
+      <div class="stat-item scroll-reveal">
+        <div class="stat-number">99%</div>
+        <div class="stat-label">Satisfaction</div>
+      </div>
+      <div class="stat-item scroll-reveal">
+        <div class="stat-number">24/7</div>
+        <div class="stat-label">Global Access</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="contact">
+    <div class="contact-card scroll-reveal">
+      <h2>Connect With Us</h2>
+      <p>Ready to update your systems? Get in touch with our operations center immediately.</p>
+      <div class="contact-info">
+        <p><strong>Portal:</strong> https://responsivelandingpage.com</p>
+        <p><strong>Secure Mail:</strong> maneshrh895@gmail.com</p>
+        <p><strong>Comms:</strong> +91 9876543210</p>
+        <p><strong>HQ Node:</strong> Hyderabad, India</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2026 Responsive Landing Page | All Rights Reserved.</p>
+  </footer>
+
+  <script>
+    // --- Sticky Header Tracking Module ---
+    const header = document.getElementById('main-header');
+    
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 40) {
+        header.classList.add('scrolled');
+      } else {
+        header.classList.remove('scrolled');
+      }
+    });
+
+    // --- High-Performance Intersection Observer Setup ---
+    const revealOptions = {
+      threshold: 0.15,
+      rootMargin: "0px 0px -50px 0px"
+    };
+
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('reveal-active');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, revealOptions);
+
+    document.querySelectorAll('.scroll-reveal').forEach(element => {
+      revealObserver.observe(element);
+    });
+  </script>
+</body>
+</html>
